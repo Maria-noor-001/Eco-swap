@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Eco Swap | Register</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  background-image: url(/images/background.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+  font-family: Arial, sans-serif;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.box{
+  width:380px;
+  background:#fff;
+  padding:25px;
+  border-radius:10px;
+  box-shadow:0 2px 18px rgba(0,0,0,0.12);
+}
+input,button{
+  width:90%;
+  padding:14px;
+  margin:8px 0;
+}
+button{
+  background:rgb(78,117,78);
+  color:#fff;
+  width: 98%;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+  <h2>Login</h2>
+
+  <form id="loginForm" action="../php/login.php" method="post">
+    <input type="email" name="email" id="email" placeholder="Email" required>
+    <input type="password" name="password" id="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+  <div style="margin-top:10px;text-align:center">
+    <a href="../auth/register.html">Create an account</a>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const registered = params.get('registered');
+const err = params.get('error');
+if(registered === '1'){
+  const div = document.createElement('div');
+  div.style.color = 'green';
+  div.style.marginBottom = '8px';
+  div.textContent = 'Registration successful. Please login.';
+  document.querySelector('.box').insertBefore(div, document.querySelector('.box').children[1]);
+}
+if(err){
+  let msg = '';
+  if(err === '1') msg = 'Invalid input.';
+  if(err === '2') msg = 'No users registered yet.';
+  if(err === '3') msg = 'Wrong password.';
+  if(err === '4') msg = 'User not found.';
+  if(msg){
+    const div = document.createElement('div');
+    div.style.color = '#b00020';
+    div.style.marginBottom = '8px';
+    div.textContent = msg;
+    document.querySelector('.box').insertBefore(div, document.querySelector('.box').children[1]);
+  }
+}
+</script>
+
+</body>
+</html>

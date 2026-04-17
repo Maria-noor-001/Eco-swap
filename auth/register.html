@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eco Swap | Register</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body {
+      background-image: url(/images/background.jpg);
+        background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0
+    }
+
+    .box {
+      width: 380px;
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 2px 18px rgba(0, 0, 0, 0.12)
+    }
+
+    input,
+    button {
+      width: 90%;
+      padding: 12px;
+      margin: 8px 0
+    }
+
+    button {
+      background: rgb(78, 117, 78);
+      color: #fff;
+      width: 98%;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold
+    }
+
+    .error {
+      color: #b00020;
+      font-size: 14px
+    }
+  </style>
+</head>
+
+<body>
+  <div class="box">
+    <h2>Create Account</h2>
+
+    <form id="registerForm" action="../php/register.php" method="post">
+      <input type="email" name="email" id="email" placeholder="Email" required>
+      <input type="password" name="password" id="password" placeholder="Password (min 6 chars)" required>
+      <input type="password" name="confirm" id="confirm" placeholder="Confirm Password" required>
+      <button type="submit">Register</button>
+    </form>
+    <div style="margin-top:8px">
+      <a href="../login.html/login.html">Back to Login</a>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const err = params.get('error');
+    if (err) {
+      let msg = '';
+      if (err === '1') msg = 'Invalid input or password too short.';
+      if (err === '2') msg = 'An account with that email already exists.';
+      if (msg) {
+        const div = document.createElement('div');
+        div.className = 'error';
+        div.textContent = msg;
+        document.querySelector('.box').insertBefore(div, document.querySelector('.box').children[1]);
+      }
+    }
+  </script>
+</body>
+
+</html>

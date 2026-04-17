@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS eco_swap;
+
+USE eco_swap;
+
+CREATE TABLE IF NOT EXISTS orders (
+  
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(100) NOT NULL,
+  phone VARCHAR(50) NOT NULL,
+  category VARCHAR(100)  NOT NULL,
+  quantity INT NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);

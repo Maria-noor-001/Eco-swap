@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Eco Swap — Account</title>
+  <style>
+    body {
+      background-image: url(/images/bc.jpg);
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      background-size: cover;
+      font-family: Arial, sans-serif;
+      
+      padding: 24px
+    }
+
+    .card {
+      margin: 170px auto;
+      max-width: 720px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06)
+    }
+
+    button {
+      background: rgb(78, 117, 78);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h2>Your Account</h2>
+    <p id="userEmail">Loading…</p>
+    <p><a href="../index.html">Back to Home</a></p>
+    <button id="logout">Logout</button>
+  </div>
+  <script>
+    const userEl = document.getElementById('userEmail');
+    const stored = localStorage.getItem('ecoUser');
+    if (!stored) { userEl.textContent = 'No user data found.'; }
+    else {
+      try { const user = JSON.parse(stored); userEl.textContent = 'Signed in as: ' + (user.email || '—'); } catch (e) { userEl.textContent = 'Corrupted user data.' }
+    }
+    document.getElementById('logout').addEventListener('click', function () {
+      try { localStorage.removeItem('ecoLoggedIn'); localStorage.removeItem('ecoUser'); } catch (e) {}
+      window.location.href = '../php/logout.php';
+    });
+  </script>
+</body>
+
+</html>
